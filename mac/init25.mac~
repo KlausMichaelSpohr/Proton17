@@ -1,0 +1,109 @@
+# Initialize the Geant4 run manager
+/run/initialize
+
+# Open the visualization driver
+/vis/open OGL 800x800-0+0
+
+# Create a scene
+/vis/scene/create
+
+# Add the world volume to the scene
+/vis/scene/add/volume
+
+# Attach the scene handler
+/vis/sceneHandler/attach
+
+# Create a viewer
+/vis/viewer/create
+
+# Add axes to the scene
+/vis/scene/add/axes 0 0 0 50 cm 1 0 0  # X-axis in red
+/vis/scene/add/axes 0 0 0 50 cm 0 1 0  # Y-axis in green
+/vis/scene/add/axes 0 0 0 50 cm 0 0 1  # Z-axis in blue
+
+
+# Set the viewer style to wireframe
+/vis/viewer/set/style surface
+
+# Draw the geometry
+/vis/drawVolume
+
+
+# Set color for Detector volume (ensure the name matches your geometry)
+#/vis/geometry/set/colour Detector 1.0 0.0 0.0 0.5  # Red with 50% opacity
+
+
+
+# Disable auto refresh and quieten vis messages whilst scene and
+# trajectories are established:
+
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+
+# Draw geometry:
+/vis/drawVolume
+# Specify view angle:
+
+/vis/viewer/set/viewpointVector -1 0 0
+/vis/viewer/set/lightsVector -1 0 0
+/vis/viewer/set/viewpointThetaPhi 90 0
+/vis/viewer/zoom 2.0
+
+# Draw trajectories
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set neutron red
+
+# Update viewer
+
+/vis/viewer/set/autoRefresh true
+/vis/viewer/refresh
+
+# Specify style (surface, wireframe, auxiliary edges,...)
+###/vis/viewer/set/style wireframe
+###/vis/viewer/set/auxiliaryEdge true
+###/vis/viewer/set/lineSegmentsPerCircle 100
+
+###/vis/scene/add/volume
+###/vis/sceneHandler/attach
+###/vis/viewer/set/style surface
+###/vis/drawVolume
+###/vis/scene/add/volume Detector
+###/vis/geometry/set/visibility Detector 1
+
+# Set color for Detector volume (ensure the name matches your geometry)
+# Bright red with full opacity
+#/vis/geometry/set/colour Detector 1.0 0.0 0.0 1.0
+
+
+# Specify style (surface, wireframe, auxiliary edges,...)
+##/vis/viewer/set/style wireframe
+##/vis/viewer/set/auxiliaryEdge true
+##/vis/viewer/set/lineSegmentsPerCircle 100
+
+# Set viewpoint and zoom
+##/vis/viewer/set/viewpointThetaPhi 90 0
+##/vis/viewer/zoom 2.0
+
+# Draw trajectories
+/vis/scene/add/axes
+##/vis/scene/add/trajectories smooth
+
+/vis/scene/endOfEventAction accumulate
+
+##/vis/scene/add/eventID
+##/vis/modeling/trajectories/create/drawByParticleID
+##/vis/modeling/trajectories/drawByParticleID-0/set neutron red
+
+# Refresh viewer
+##/vis/viewer/set/autoRefresh true
+##/vis/viewer/refresh
+
+# Check geometry for overlaps
+##/geometry/test/run
+
+# Run 25 events
+/run/beamOn 1
+
+
+

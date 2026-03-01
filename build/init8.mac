@@ -1,0 +1,18 @@
+
+# Visualization settings
+/vis/open OGL
+/vis/drawVolume
+/vis/viewer/set/viewpointThetaPhi 90 0
+/vis/viewer/zoom 1.0
+
+# Draw trajectories
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set neutron red
+
+# Update viewer
+/vis/viewer/set/autoRefresh true
+/vis/viewer/refresh
+
+# Run 100 events
+/run/beamOn 100

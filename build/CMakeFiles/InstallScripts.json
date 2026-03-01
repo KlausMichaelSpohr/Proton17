@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/klausspohr/geant4/share/Geant4/examples/Proton15/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
